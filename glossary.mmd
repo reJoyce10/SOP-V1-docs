@@ -1,0 +1,54 @@
+# IT Help Desk Ticket Flow - SOP Glossary
+
+## Glossary Terms
+
+| Term | Definition | Where Used (Step) | Example / Notes |
+|------|------------|-------------------|-----------------|
+| **[HELP_DESK_PORTAL]** | The university's IT service management system used to submit, track, and manage IT support requests. | Step i | Named platform (e.g., ServiceNow, Jira) for redaction. Format defined by system; used for ticket creation; replaces named platform. |
+| **[TICKET_ID]** | A system-generated unique identifier assigned to each IT support request. | Step i | Used for tracking, reporting, and audit. Format defined by system. |
+| **Help Desk Queue** | The centralized system view where new and active tickets are displayed for technician review. | Step ii | Used by IT Help Desk Technicians for triage and workload management. |
+| **Ticket Category** | A classification that identifies the type of issue reported in the ticket. | Step ii | Selected by End User or technician; examples may include access, hardware, software. |
+| **Ticket Priority** | An indicator of urgency and impact used to sequence ticket handling. | Steps ii, iv | Determined based on urgency, number of users affected, and scope. |
+| **Ticket Status** | The lifecycle state of a ticket within the system. | Steps ii, ix, x | Common values include Open, Resolved, and Closed. |
+| **Resolved** | A ticket state indicating that a solution has been applied and documented. | Step ix | Set by IT Help Desk Technician after documenting resolution. |
+| **Closed** | A ticket state indicating no further action is required. | Step x | Applied after End User confirmation or waiting period. |
+| **[INTERNAL_SYSTEM]** | Internal tools or platforms used by IT staff to troubleshoot and resolve issues. | Step v | May include authentication systems, admin consoles, or diagnostic tools. |
+| **End User** | A student, faculty member, or staff member who submits an IT support request. | Steps i, iii, viii, x | Provides issue details, responds to clarification requests, confirms resolution. |
+| **IT Help Desk Technician** | IT staff responsible for triaging, troubleshooting, documenting, and resolving tickets. | Steps ii–x | Primary actor in this SOP. |
+| **Specialist IT Team** | Advanced IT support groups that handle escalated issues. | Step vii | Includes networking, systems, security teams. |
+| **Escalation** | The formal handoff of a ticket from the help desk to a Specialist IT Team. | Step vii | Triggered when issue exceeds help desk capabilities. |
+| **Audit Trail** | The complete record of actions, communications, and status changes stored in the ticket. | Step vi | Supports compliance, accountability, and post-incident review. |
+| **[TBD] - Waiting Period** | A defined duration before closing a resolved ticket without End User confirmation. | Step x | Established duration to be confirmed by SME or policy. |
+
+---
+
+## Key Notes
+
+- **Bracketed Terms**: Terms marked with brackets (e.g., [HELP_DESK_PORTAL], [TICKET_ID], [INTERNAL_SYSTEM], [TBD]) indicate system-specific elements or placeholders for clarification.
+- **Process Mapping**: Each term is mapped to the specific step(s) in the IT Help Desk Ticket Flow process where it is used.
+- **Purpose**: The glossary serves as a data dictionary to ensure consistent terminology throughout the SOP and to support compliance with university IT standards.
+
+## Systems & Placeholders
+
+| Placeholder | Notes |
+|------------|-------|
+| [HELP_DESK_PORTAL] | Named platform (e.g., ServiceNow, Jira) - specific implementation varies by institution |
+| [TICKET_ID] | System-generated format defined by the ticket management system |
+| [INTERNAL_SYSTEM] | May include authentication systems, admin consoles, or diagnostic tools |
+| [TBD] | Waiting period duration to be confirmed by SME or policy |
+
+## Actor Roles
+
+| Role | Responsibility | Scope |
+|------|-----------------|-------|
+| **End User** | Submit tickets, provide information, confirm resolution | Initiator and validator |
+| **IT Help Desk Technician** | Triage, troubleshoot, document, resolve, escalate | Primary handler across all steps |
+| **Specialist IT Team** | Handle advanced/escalated issues | Secondary handler for complex issues |
+
+## Ticket Lifecycle States
+
+| State | Definition | Set When |
+|-------|------------|----------|
+| **Open** | Initial state after ticket submission | Ticket enters queue |
+| **Resolved** | Solution applied and documented | After technician documents resolution |
+| **Closed** | No further action required | After user confirmation or waiting period |

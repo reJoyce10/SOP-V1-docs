@@ -1,0 +1,25 @@
+---
+config:
+  layout: dagre
+---
+flowchart LR
+    Start(["Start: Ticket Submitted"]) --> A["End User submits ticket via HELP_DESK_PORTAL or email"]
+    A --> B["System places ticket in Help Desk Queue"]
+    B --> C["IT Help Desk Technician reviews ticket for urgency completeness impact"]
+    C --> D{"Is required information missing?"}
+    D -- Yes --> E["IT Help Desk Technician requests clarification from End User"]
+    E --> F["End User provides additional information"]
+    F --> C
+    D -- No --> G["IT Help Desk Technician confirms or updates priority"]
+    G --> H["IT Help Desk Technician attempts resolution using INTERNAL_SYSTEM"]
+    H --> I["IT Help Desk Technician documents actions in ticket"]
+    I --> J{"Resolved at help desk?"}
+    J -- No --> K["IT Help Desk Technician escalates to Specialist IT Team"]
+    K --> L["Specialist IT Team resolves issue"]
+    L --> M["IT Help Desk Technician documents final resolution"]
+    J -- Yes --> M
+    M --> N["IT Help Desk Technician sets status to Resolved"]
+    N --> O{"User confirmed or waiting period met?"}
+    O -- Yes --> P["IT Help Desk Technician sets status to Closed"]
+    P --> End(["End: Ticket Closed"])
+    O -- No --> O

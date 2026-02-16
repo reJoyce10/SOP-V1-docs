@@ -1,0 +1,331 @@
+Date Version Change Why Author
+(evidence)
+2026- v1.0 Removed To reduce Jennifer
+02-03 vague interpretive Joyce
+phrasing ambiguity
+such as and align with
+“throughout audit-level
+the process” expectations
+and tied
+updates to
+technician
+actions
+3. SOP QA Checklist (completed):
+1. ☒Purpose + scope: clear trigger (start) and terminal state (end); in-scope vs
+out-of-scope is explicit.
+2. ☒Roles: every step has a named actor; roles are defined once and used
+consistently.
+3. ☒Prerequisites: required access, tools, inputs, and permissions are stated
+before steps begin.
+4. ☒Inputs/outputs: inputs are named (where they come from) and outputs are
+named (where they go).
+5. ☒Step clarity: steps begin with action verbs; no “click around” language; no
+vague pronouns.
+6. ☒Decision criteria: each decision has explicit criteria and labeled branches.
+7. ☒Exceptions: at least 3 common exceptions are documented with
+recovery/escalation.
+8. ☒Evidence cues: screen cues/field names are included where needed (and
+match reality).
+9. ☒No hallucinations: removed any step/tool/approval not supported by
+evidence or SME confirmation.
+10. ☒Document control: version header + change log + glossary/data dictionary
+included.
+4. Glossary
+Where
+Example
+Term Definition Used
+/ Notes
+(Step)
+Source
+[HELP_ The university’s IT service system
+DESK_ management system used to for ticket
+Step i
+PORTA submit, track, and manage IT creation;
+L] support requests. replaces
+named
+
+Where
+Example
+Term Definition Used
+/ Notes
+(Step)
+platform
+(e.g.,
+ServiceN
+ow, Jira)
+for
+redaction.
+Format
+defined
+by
+A system-generated unique
+[TICKE system;
+identifier assigned to each IT Step i
+T_ID] used for
+support request.
+tracking,
+reporting,
+and audit.
+Used by
+IT Help
+Desk
+The centralized system view
+Help Technicia
+where new and active tickets
+Desk Step ii ns for
+are displayed for technician
+Queue triage and
+review.
+workload
+managem
+ent.
+Selected
+by End
+User or
+technicia
+Ticket A classification that identifies n;
+Categor the type of issue reported in the Step ii examples
+y ticket. may
+include
+access,
+hardware,
+software.
+Determin
+ed based
+on
+An indicator of urgency and urgency,
+Ticket Steps ii,
+impact used to sequence ticket number
+Priority iv
+handling. of users
+affected,
+and
+scope.
+Ticket The lifecycle state of a ticket Steps ii, Common
+Status within the system. ix, x values
+
+Where
+Example
+Term Definition Used
+/ Notes
+(Step)
+include
+Open,
+Resolved,
+and
+Closed.
+Set by IT
+Help
+Desk
+A ticket state indicating that a Technicia
+Resolve
+solution has been applied and Step ix n after
+d
+documented. document
+ing
+resolution
+.
+Applied
+after End
+User
+A ticket state indicating no
+Closed Step x confirmat
+further action is required.
+ion or
+waiting
+period.
+May
+include
+authentic
+[INTER ation
+Internal tools or platforms used
+NAL_S systems,
+by IT staff to troubleshoot and Step v
+YSTEM admin
+resolve issues.
+] consoles,
+or
+diagnosti
+c tools.
+Provides
+issue
+details,
+responds
+A student, faculty member, or Steps i, to
+End
+staff member who submits an iii, viii, clarificati
+User
+IT support request. x on
+requests,
+confirms
+resolution
+.
+Primary
+IT Help IT staff responsible for Steps ii–
+actor in
+Desk triaging, troubleshooting, x
+this SOP.
+
+Where
+Example
+Term Definition Used
+/ Notes
+(Step)
+Technici documenting, and resolving
+an tickets.
+Includes
+networkin
+Speciali g,
+Advanced IT support groups
+st IT Step vii systems,
+that handle escalated issues.
+Team or
+security
+teams.
+Triggered
+when
+The formal handoff of a ticket issue
+Escalati
+from the help desk to a Step vii exceeds
+on
+Specialist IT Team. help desk
+capabiliti
+es.
+Supports
+complian
+ce,
+The complete record of actions,
+Audit accountab
+communications, and status Step vi
+Trail ility, and
+changes stored in the ticket.
+post-
+incident
+review.
+[TBD]
+Establis A defined duration before Duration
+hed closing a resolved ticket to be
+Step x
+Waiting without End User confirme
+Period confirmation. d by SME
+or policy.
+5. Prompt log
+Prompt
+Date / AI Output Human Edits
+Prom
+Sent to
+pt Time Summary Made
+AI
+Generated Reorganized
+Convert
+an initial sections,
+the
+SOP draft aligned
+2026-01- redacted
+with terminology
+1 31 13:10 transcrip
+purpose, with
+EST t into an
+scope, roles, university IT
+SOP
+steps, and context, and
+using the
+exceptions. removed
+
+Prompt
+Date / AI Output Human Edits
+Prom
+Sent to
+pt Time Summary Made
+AI
+course inferred steps
+schema. not explicitly
+stated in the
+transcript.
+Ensured every
+Rewrite step named a
+SOP specific role,
+Reworded
+steps in removed
+2026-01- steps with
+active vague
+2 31 13:32 improved
+voice language, and
+EST clarity and
+with verified no
+sequencing.
+clear new actions
+actors. or tools were
+introduced.
+Accepted
+wording
+improvements
+Tighten Suggested
+selectively;
+language more
+2026-01- rejected
+in steps precise
+3 31 13:55 suggestions
+to audit- verbs and
+EST that implied
+level clearer step
+new
+clarity. phrasing.
+approvals or
+system
+behavior.
+Added
+Clarify decision
+escalatio Expanded criteria where
+n logic exception supported;
+2026-01-
+and descriptions flagged
+4 31 14:20
+exceptio and undefined
+EST
+n escalation items with
+handling language. [TBD] instead
+. of assuming
+values.
+Validated
+Identify Proposed
+prerequisites
+missing prerequisite
+2026-01- against
+prerequis conditions
+5 31 14:45 process
+ites and and
+EST scope;
+documen document
+formatted
+t control metadata.
+document
+
+Prompt
+Date / AI Output Human Edits
+Prom
+Sent to
+pt Time Summary Made
+AI
+elements control
+. section to
+match SOP
+standards.
+Inserted
+Review [TBD]
+Flagged
+SOP for markers
+areas
+ambiguit where
+2026-01- needing
+y or policies or
+6 31 15:30 clarification
+unsuppor SLAs were
+EST or SME
+ted undefined and
+confirmatio
+assumpti documented
+n.
+ons. follow-up
+questions.
+

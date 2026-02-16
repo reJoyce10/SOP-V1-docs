@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  id="Definitions_1">
+
+  <bpmn:process id="HelpDeskTicketProcess" name="Help Desk Ticket Resolution" isExecutable="false">
+
+    <!-- Start -->
+    <bpmn:startEvent id="StartEvent_1" name="Ticket Submitted"/>
+
+    <!-- User Lane -->
+    <bpmn:task id="Task_SubmitTicket" name="Submit ticket via HELP_DESK_PORTAL or email"/>
+    <bpmn:task id="Task_ProvideInfo" name="Provide additional information"/>
+
+    <!-- Technician Lane -->
+    <bpmn:task id="Task_Review" name="Review ticket for urgency completeness impact"/>
+    <bpmn:exclusiveGateway id="Gateway_InfoMissing" name="Is required information missing?"/>
+    <bpmn:task id="Task_RequestInfo" name="Request clarification from End User"/>
+    <bpmn:task id="Task_SetPriority" name="Confirm or update priority"/>
+    <bpmn:task id="Task_AttemptResolve" name="Attempt resolution using INTERNAL_SYSTEM"/>
+    <bpmn:task id="Task_DocumentWork" name="Document actions in ticket"/>
+    <bpmn:exclusiveGateway id="Gateway_Resolved" name="Resolved at help desk?"/>
+    <bpmn:task id="Task_Escalate" name="Escalate to Specialist IT Team"/>
+    <bpmn:task id="Task_DocumentResolution" name="Document final resolution"/>
+    <bpmn:task id="Task_SetResolved" name="Set status to Resolved"/>
+    <bpmn:exclusiveGateway id="Gateway_Close" name="User confirmed or waiting period met?"/>
+    <bpmn:task id="Task_Close" name="Set status to Closed"/>
+
+    <!-- Specialist Lane -->
+    <bpmn:task id="Task_SpecialistResolve" name="Resolve escalated issue"/>
+
+    <!-- End -->
+    <bpmn:endEvent id="EndEvent_1" name="Ticket Closed"/>
+
+    <!-- Flows -->
+    <bpmn:sequenceFlow id="f1" sourceRef="StartEvent_1" targetRef="Task_SubmitTicket"/>
+    <bpmn:sequenceFlow id="f2" sourceRef="Task_SubmitTicket" targetRef="Task_Review"/>
+    <bpmn:sequenceFlow id="f3" sourceRef="Task_Review" targetRef="Gateway_InfoMissing"/>
+
+    <bpmn:sequenceFlow id="f4" name="Yes" sourceRef="Gateway_InfoMissing" targetRef="Task_RequestInfo"/>
+    <bpmn:sequenceFlow id="f5" sourceRef="Task_RequestInfo" targetRef="Task_ProvideInfo"/>
+    <bpmn:sequenceFlow id="f6" sourceRef="Task_ProvideInfo" targetRef="Task_Review"/>
+
+    <bpmn:sequenceFlow id="f7" name="No" sourceRef="Gateway_InfoMissing" targetRef="Task_SetPriority"/>
+    <bpmn:sequenceFlow id="f8" sourceRef="Task_SetPriority" targetRef="Task_AttemptResolve"/>
+    <bpmn:sequenceFlow id="f9" sourceRef="Task_AttemptResolve" targetRef="Task_DocumentWork"/>
+    <bpmn:sequenceFlow id="f10" sourceRef="Task_DocumentWork" targetRef="Gateway_Resolved"/>
+
+    <bpmn:sequenceFlow id="f11" name="Yes" sourceRef="Gateway_Resolved" targetRef="Task_DocumentResolution"/>
+    <bpmn:sequenceFlow id="f12" name="No" sourceRef="Gateway_Resolved" targetRef="Task_Escalate"/>
+    <bpmn:sequenceFlow id="f13" sourceRef="Task_Escalate" targetRef="Task_SpecialistResolve"/>
+    <bpmn:sequenceFlow id="f14" sourceRef="Task_SpecialistResolve" targetRef="Task_DocumentResolution"/>
+
+    <bpmn:sequenceFlow id="f15" sourceRef="Task_DocumentResolution" targetRef="Task_SetResolved"/>
+    <bpmn:sequenceFlow id="f16" sourceRef="Task_SetResolved" targetRef="Gateway_Close"/>
+
+    <bpmn:sequenceFlow id="f17" name="Yes" sourceRef="Gateway_Close" targetRef="Task_Close"/>
+    <bpmn:sequenceFlow id="f18" sourceRef="Task_Close" targetRef="EndEvent_1"/>
+
+    <bpmn:sequenceFlow id="f19" name="No" sourceRef="Gateway_Close" targetRef="Gateway_Close"/>
+
+  </bpmn:process>
+</bpmn:definitions>

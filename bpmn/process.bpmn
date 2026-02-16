@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" 
+                   xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" 
+                   xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" 
+                   xmlns:di="http://www.omg.org/spec/DD/20100524/DI" 
+                   id="Definitions_1" 
+                   name="IT Help Desk Ticket Flow" 
+                   targetNamespace="http://example.com/helpdesk">
+
+  <bpmn:collaboration id="Collaboration_1">
+    <bpmn:participant id="Participant_EndUser" name="End User" processRef="Process_EndUser"/>
+    <bpmn:participant id="Participant_HelpDesk" name="IT Help Desk Technician" processRef="Process_HelpDesk"/>
+    <bpmn:participant id="Participant_Specialist" name="Specialist IT Team" processRef="Process_Specialist"/>
+  </bpmn:collaboration>
+
+  <!-- End User Process -->
+  <bpmn:process id="Process_EndUser" name="End User Process" isExecutable="true">
+    <bpmn:task id="Task_SubmitTicket" name="Submit ticket via HELP_DESK_PORTAL or email"/>
+    <bpmn:task id="Task_ProvideInfo" name="Provide additional information"/>
+    <bpmn:outgoing>Flow_SubmitToQueue</bpmn:outgoing>
+  </bpmn:process>
+
+  <!-- IT Help Desk Technician Process -->
+  <bpmn:process id="Process_HelpDesk" name="IT Help Desk Process" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="Start: Ticket Submitted"/>
+    <bpmn:task id="Task_PlaceQueue" name="System places ticket in Help Desk Queue"/>
+    <bpmn:task id="Task_ReviewTicket" name="Review ticket for urgency, completeness, impact"/>
+    <bpmn:exclusiveGateway id="Gateway_InfoMissing" name="Is required information missing?"/>
+    <bpmn:task id="Task_RequestClarification" name="Request clarification from End User"/>
+    <bpmn:task id="Task_ConfirmPriority" name="Confirm or update priority"/>
+    <bpmn:task id="Task_AttemptResolution" name="Attempt resolution using INTERNAL_SYSTEM"/>
+    <bpmn:task id="Task_DocumentActions" name="Document actions in ticket"/>
+    <bpmn:exclusiveGateway id="Gateway_Resolved" name="Resolved at help desk?"/>
+    <bpmn:task id="Task_Escalate" name="Escalate to Specialist IT Team"/>
+    <bpmn:task id="Task_DocumentFinal" name="Document final resolution"/>
+    <bpmn:task id="Task_SetResolved" name="Set status to Resolved"/>
+    <bpmn:exclusiveGateway id="Gateway_Confirmed" name="User confirmed or waiting period met?"/>
+    <bpmn:task id="Task_SetClosed" name="Set status to Closed"/>
+    <bpmn:endEvent id="EndEvent_1" name="End: Ticket Closed"/>
+
+    <!-- Flows -->
+    <bpmn:sequenceFlow id="Flow_Start" sourceRef="StartEvent_1" targetRef="Task_PlaceQueue"/>
+    <bpmn:sequenceFlow id="Flow_PlaceQueue" sourceRef="Task_PlaceQueue" targetRef="Task_ReviewTicket"/>
+    <bpmn:sequenceFlow id="Flow_ReviewGateway" sourceRef="Task_ReviewTicket" targetRef="Gateway_InfoMissing"/>
+    <bpmn:sequenceFlow id="Flow_InfoYes" sourceRef="Gateway_InfoMissing" targetRef="Task_RequestClarification" name="Yes"/>
+    <bpmn:sequenceFlow id="Flow_ClarifyLoop" sourceRef="Task_RequestClarification" targetRef="Task_ReviewTicket"/>
+    <bpmn:sequenceFlow id="Flow_InfoNo" sourceRef="Gateway_InfoMissing" targetRef="Task_ConfirmPriority" name="No"/>
+    <bpmn:sequenceFlow id="Flow_ConfirmAttempt" sourceRef="Task_ConfirmPriority" targetRef="Task_AttemptResolution"/>
+    <bpmn:sequenceFlow id="Flow_AttemptDocument" sourceRef="Task_AttemptResolution" targetRef="Task_DocumentActions"/>
+    <bpmn:sequenceFlow id="Flow_DocumentGateway" sourceRef="Task_DocumentActions" targetRef="Gateway_Resolved"/>
+    <bpmn:sequenceFlow id="Flow_ResolvedNo" sourceRef="Gateway_Resolved" targetRef="Task_Escalate" name="No"/>
+    <bpmn:sequenceFlow id="Flow_EscalateDocument" sourceRef="Task_Escalate" targetRef="Task_DocumentFinal"/>
+    <bpmn:sequenceFlow id="Flow_ResolvedYes" sourceRef="Gateway_Resolved" targetRef="Task_DocumentFinal" name="Yes"/>
+    <bpmn:sequenceFlow id="Flow_DocumentSetResolved" sourceRef="Task_DocumentFinal" targetRef="Task_SetResolved"/>
+    <bpmn:sequenceFlow id="Flow_SetResolvedGateway" sourceRef="Task_SetResolved" targetRef="Gateway_Confirmed"/>
+    <bpmn:sequenceFlow id="Flow_ConfirmedYes" sourceRef="Gateway_Confirmed" targetRef="Task_SetClosed" name="Yes"/>
+    <bpmn:sequenceFlow id="Flow_ConfirmedNo" sourceRef="Gateway_Confirmed" targetRef="Gateway_Confirmed" name="No"/>
+    <bpmn:sequenceFlow id="Flow_SetClosedEnd" sourceRef="Task_SetClosed" targetRef="EndEvent_1"/>
+  </bpmn:process>
+
+  <!-- Specialist IT Team Process -->
+  <bpmn:process id="Process_Specialist" name="Specialist IT Team Process" isExecutable="true">
+    <bpmn:task id="Task_SpecialistResolve" name="Resolve issue"/>
+  </bpmn:process>
+
+</bpmn:definitions>
