@@ -1,0 +1,77 @@
+WEEK 05 CLI PROMPT LOG
+
+=================================================================================
+TOOL + ENVIRONMENT
+=================================================================================
+Tool: Github Copilot
+Date/Time: 15 February 2026 22:56:46
+Repo/Branch: main / feature-branch-name
+
+
+=================================================================================
+GOAL
+=================================================================================
+What I was trying to generate or change: 
+I was trying to generate the Mermaid process.mmd file and the same process.bpmn file
+
+
+=================================================================================
+INPUTS (FILES REFERENCED)
+=================================================================================
+- IT Help Desk Ticket Flow-2026-02-08-195048.mmd
+- diagrams/...
+
+
+=================================================================================
+PROMPT
+=================================================================================
+Read IT Help Desk Ticket Flow-2026-02-08-195048.mmd and generate Mermaid 
+flowchart code (flowchart TD) that matches the procedure exactly.
+
+Include explicit Start and End.
+Every decision has labeled branches.
+Do NOT invent steps. If missing, mark as [TBD] as a note.
+Write the output to SOP Diagram v1/mermaid/process.mmd.
+
+
+=================================================================================
+OUTPUT SUMMARY
+=================================================================================
+Files Created/Modified: mermaid/process.mmd
+What the Tool Produced: The flowchart .md file
+
+
+=================================================================================
+VALIDATION PERFORMED
+=================================================================================
+What I Checked: 
+- SOP alignment
+- Decisions
+- Start/End
+- Exceptions
+Making sure all the steps mentioned in the SOP were added in the specified 
+mermaid file, the entire process and structure was aligned with the SOP
+
+What Was Wrong / Missing: One step on decision was missing
+
+
+=================================================================================
+HUMAN EDITS MADE
+=================================================================================
+Specific Changes Made After Tool Output: 
+- Added in the missing steps
+- Updated proper roles as per SOP
+
+
+=================================================================================
+RESULT
+=================================================================================
+Final Files Committed:
+- process.bpmn
+- process.mmd
+- week05-cli-log.md
+- changelog.mmd
+- glossary.mmd
+- IT Help Desk Ticket Flow-2026-02-08-195048.mmd
+
+Commit Hash: (optional)
